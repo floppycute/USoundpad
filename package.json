@@ -1,0 +1,27 @@
+{
+  "name": "usoundpad",
+  "version": "1.0.0",
+  "description": "USoundpad with multiple audio playback",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "author": "Unix",
+  "license": "X2Sec",
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1"
+  },
+  "build": {
+    "appId": "com.unix.soundpad",
+    "productName": "USoundpad",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    }
+  }
+}

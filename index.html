@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>USoundpad</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="titlebar">
+        <div class="titlebar-drag">
+            <span class="app-title">USoundpad</span>
+        </div>
+        <div class="titlebar-controls">
+            <button class="titlebar-btn" id="minimize-btn">
+                <svg width="12" height="12" viewBox="0 0 12 12">
+                    <rect x="0" y="5" width="12" height="2" fill="currentColor"/>
+                </svg>
+            </button>
+            <button class="titlebar-btn" id="maximize-btn">
+                <svg width="12" height="12" viewBox="0 0 12 12">
+                    <rect x="1" y="1" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+            </button>
+            <button class="titlebar-btn close" id="close-btn">
+                <svg width="12" height="12" viewBox="0 0 12 12">
+                    <path d="M1,1 L11,11 M11,1 L1,11" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <nav class="sidebar">
+        <button class="nav-btn active" data-page="home">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            </svg>
+            <span>Home</span>
+        </button>
+        <button class="nav-btn" data-page="add">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="5" x2="12" y2="19"/>
+                <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            <span>Add</span>
+        </button>
+    </nav>
+
+    <main class="content">
+        <div class="page active" id="home-page">
+            <div class="page-header">
+                <h1>Your sounds</h1>
+                <button class="folder-btn" id="open-folder-btn" title="Открыть папку">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="tracks-grid" id="tracks-grid">
+                <div class="loading">Loading audios...</div>
+            </div>
+        </div>
+
+        <div class="page" id="add-page">
+            <div class="page-header">
+                <h1>Add Audio</h1>
+            </div>
+            
+            <div class="dropzone" id="dropzone">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="17 8 12 3 7 8"/>
+                    <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+                <h2>Drop your audio file</h2>
+                <p>or</p>
+                <button class="select-btn" id="select-files-btn">Select files</button>
+                <p class="formats">MP3, WAV, OGG, FLAC, M4A</p>
+            </div>
+
+            <div class="added-files" id="added-files"></div>
+        </div>
+    </main>
+
+    <script src="renderer.js"></script>
+</body>
+</html>
